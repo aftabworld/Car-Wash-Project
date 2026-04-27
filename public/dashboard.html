@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Demand and Capacity Riders</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Demand and Capacity Dashboard</h1>
+            <div class="user-info">
+                <span id="userDisplay"></span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </header>
+        
+        <!-- Admin Controls -->
+        <div id="adminControls" class="admin-controls" style="display: none;">
+            <button id="importDataBtn" class="btn btn-primary">Import Data</button>
+            <button id="addRiderBtn" class="btn btn-success">Add Rider</button>
+            <button id="modifyRiderBtn" class="btn btn-warning">Modify Rider</button>
+            <button id="deleteRiderBtn" class="btn btn-danger">Delete Rider</button>
+            <button id="exportDataBtn" class="btn btn-info">Export Data</button>
+        </div>
+        
+        <!-- Statistics -->
+        <div class="statistics">
+            <div class="stat-card">
+                <h3>Total Riders Occupied</h3>
+                <p id="occupiedCount" class="stat-number">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Available Riders</h3>
+                <p id="availableCount" class="stat-number">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Riders Available within 15 min</h3>
+                <p id="available15Count" class="stat-number">0</p>
+            </div>
+        </div>
+        
+        <!-- Riders List -->
+        <div class="riders-section">
+            <h2>Riders List</h2>
+            <div id="ridersList" class="riders-list"></div>
+        </div>
+        
+        <!-- Import Data Modal -->
+        <div id="importModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Import Riders Data</h2>
+                <form id="importForm">
+                    <div class="form-group">
+                        <label for="fileInput">Select XLS/XLSX File</label>
+                        <input type="file" id="fileInput" accept=".xls,.xlsx" required>
+                    </div>
+                    <p class="info-text">File should contain columns: RiderId#, Rider Name, Address, Phone Number, Joining Date, Monthy attendance, Remark</p>
+                    <button type="submit" class="btn btn-primary">Upload</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Add Rider Modal -->
+        <div id="addRiderModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Add New Rider</h2>
+                <form id="addRiderForm">
+                    <div class="form-group">
+                        <label for="riderId">Rider ID *</label>
+                        <input type="text" id="riderId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="riderName">Rider Name *</label>
+                        <input type="text" id="riderName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address">
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number *</label>
+                        <input type="tel" id="phoneNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="joiningDate">Joining Date</label>
+                        <input type="date" id="joiningDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="monthlyAttendance">Monthly Attendance</label>
+                        <input type="number" id="monthlyAttendance" min="0" max="31">
+                    </div>
+                    <div class="form-group">
+                        <label for="remark">Remark</label>
+                        <textarea id="remark" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Add Rider</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Modify Rider Modal -->
+        <div id="modifyRiderModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Modify Rider</h2>
+                <form id="modifyRiderForm">
+                    <input type="hidden" id="modifyRiderId">
+                    <div class="form-group">
+                        <label for="modifyRiderName">Rider Name *</label>
+                        <input type="text" id="modifyRiderName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modifyAddress">Address</label>
+                        <input type="text" id="modifyAddress">
+                    </div>
+                    <div class="form-group">
+                        <label for="modifyPhoneNumber">Phone Number *</label>
+                        <input type="tel" id="modifyPhoneNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modifyJoiningDate">Joining Date</label>
+                        <input type="date" id="modifyJoiningDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="modifyMonthlyAttendance">Monthly Attendance</label>
+                        <input type="number" id="modifyMonthlyAttendance" min="0" max="31">
+                    </div>
+                    <div class="form-group">
+                        <label for="modifyRemark">Remark</label>
+                        <textarea id="modifyRemark" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-warning">Update Rider</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Select Rider Modal (for modify/delete) -->
+        <div id="selectRiderModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="selectRiderTitle">Select Rider</h2>
+                <div id="selectRiderList" class="select-rider-list"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+RiderId#,Rider Name,Address,Phone Number,Joining Date,Monthy attendance,Remark
+R001,John Doe,123 Main St,+1234567890,2024-01-15,22,Experienced rider
+R002,Jane Smith,456 Oak Ave,+1234567891,2024-02-20,25,New rider
+R003,Mike Johnson,789 Pine Rd,+1234567892,2024-03-10,20,Part-time
+R004,Sarah Williams,321 Elm St,+1234567893,2024-01-05,28,Full-time
+R005,David Brown,654 Maple Dr,+1234567894,2024-04-01,15,Weekend only
